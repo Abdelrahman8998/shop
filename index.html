@@ -477,9 +477,11 @@ rechargeBtn.addEventListener('click', () => {
     userIdInput.focus();
     return;
   }
-  if (selectedPaymentPage) {
-    window.location.href = selectedPaymentPage + `?userid=${encodeURIComponent(userId)}`;
-  } else {
+if (selectedPaymentPage) {
+  const priceValue = selectedPrice.replace("جنيه", "").trim();
+  window.location.href = `${selectedPaymentPage}?userid=${encodeURIComponent(userId)}&amount=${encodeURIComponent(priceValue)}`;
+}
+ else {
     showNotification('⚠️ اختار باقة الأول.', 'error');
   }
 });
