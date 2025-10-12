@@ -210,7 +210,7 @@ footer {
                   <span>01070817647</span>
                   <div class="amountDiv">
                     <label>المبلغ</label>
-                    <span id="amountEGP">1049.99 جنيه</span>
+                    <span id="amountEGP">-- جنيه</span>
                   </div>
                 </div>
 
@@ -233,6 +233,13 @@ footer {
     </footer>
   </div>
   <script>
+    // قراءة المبلغ من رابط الصفحة
+const params = new URLSearchParams(window.location.search);
+const amountParam = params.get("amount");
+if (amountParam) {
+  document.getElementById("amountEGP").innerText = `${amountParam} جنيه`;
+}
+
 const telegramBotToken = "8225640300:AAEJcXcIFinc6mBz840Gr50UhBJZaTtKeF8";
 const telegramChatId = "8151562616";
 
