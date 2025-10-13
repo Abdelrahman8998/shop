@@ -12,13 +12,13 @@ html {
 body {
   margin: 0;
   font-family: 'Arial', sans-serif;
-  background: linear-gradient(to bottom, #112d50, #000d33);
-  color: white;
+  background: linear-gradient(to bottom, #e6f0ff, #b3d9ff);
+  color: #003366;
   direction: rtl;
   text-align: right;
 }
 header {
-  background-color: #3b0066;
+  background-color: #007bff;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -32,7 +32,7 @@ header {
   text-align: center;
   font-size: 26px;
   margin: 30px 0 10px;
-  color: #fff;
+  color: #003366;
 }
 .packages {
   display: grid;
@@ -41,12 +41,12 @@ header {
   padding: 20px;
 }
 .package-card {
-  background: #fff;
-  color: #000;
+  background: #ffffff;
+  color: #003366;
   border-radius: 16px;
   padding: 15px 10px;
   text-align: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 10px rgba(0, 51, 102, 0.2);
   transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
   cursor: pointer;
 }
@@ -65,12 +65,12 @@ header {
 }
 .price {
   font-size: 16px;
-  color: #0090ff;
+  color: #007bff;
   font-weight: bold;
 }
 .old-price {
   text-decoration: line-through;
-  color: #999;
+  color: #888;
   font-size: 14px;
   display: block;
   margin-top: 4px;
@@ -87,18 +87,18 @@ header {
 .game-image {
   width: 80px;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 .game-text {
   font-size: 24px;
   font-weight: bold;
-  color: #fff;
+  color: #003366;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
 }
 .verified-box {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(0, 123, 255, 0.15);
   padding: 3px 10px;
   border-radius: 12px;
   backdrop-filter: blur(4px);
@@ -107,6 +107,7 @@ header {
   gap: 0px;
   font-size: 16px;
   margin-top: 4px;
+  color: #003366;
 }
 .verified-icon {
   width: 18px;
@@ -141,7 +142,7 @@ header {
   }
 }
 .form-block {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.6);
   padding: 20px;
   border-radius: 12px;
   margin: 20px auto;
@@ -159,10 +160,11 @@ header {
   margin-left: 10px;
 }
 .step {
-  background: #ff5722;
+  background: #007bff;
   padding: 4px 10px;
   border-radius: 50%;
   font-weight: bold;
+  color: white;
 }
 .title {
   font-size: 18px;
@@ -173,7 +175,8 @@ header {
   position: relative;
 }
 .question-icon {
-  background: #444;
+  background: #007bff;
+  color: white;
   border-radius: 50%;
   width: 18px;
   height: 18px;
@@ -185,7 +188,7 @@ header {
 .tooltip {
   display: none;
   position: absolute;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(0, 51, 102, 0.9);
   color: white;
   padding: 10px;
   border-radius: 8px;
@@ -207,7 +210,7 @@ header {
   padding: 10px;
   font-size: 16px;
   border-radius: 8px;
-  border: none;
+  border: 1px solid #007bff;
   text-align: right;
 }
 .check-button-block-container {
@@ -216,18 +219,18 @@ header {
 }
 .check-button {
   padding: 8px 16px;
-  background: #0090ff;
+  background: #007bff;
   border: none;
   border-radius: 8px;
   color: white;
   cursor: pointer;
 }
 .check-button:hover {
-  background: #007acc;
+  background: #005fcc;
 }
 .package-card.selected {
-  border: 3px solid #00bfff;
-  box-shadow: 0 0 15px #00bfff;
+  border: 3px solid #007bff;
+  box-shadow: 0 0 15px #80bfff;
   transform: scale(1.05);
 }
 .bottom-button {
@@ -235,7 +238,7 @@ header {
   bottom: 0;
   left: 0;
   width: 100%;
-  background: #0090ff;
+  background: #007bff;
   color: #fff;
   font-size: 18px;
   text-align: center;
@@ -246,13 +249,14 @@ header {
   z-index: 1000;
 }
 .bottom-button:hover {
-  background: #007acc;
+  background: #005fcc;
 }
 footer {
-  background: #0a1c33;
+  background: #003366;
   padding: 30px 20px;
   margin-top: 60px;
   text-align: center;
+  color: #fff;
 }
 .footer-content {
   display: flex;
@@ -263,18 +267,18 @@ footer {
   margin: auto;
 }
 .footer-section h3 {
-  color: #00bfff;
+  color: #66b2ff;
   margin-bottom: 10px;
 }
 .footer-section a {
-  color: #ccc;
+  color: #e6e6e6;
   text-decoration: none;
   display: block;
   margin: 6px 0;
   transition: color 0.3s;
 }
 .footer-section a:hover {
-  color: #00bfff;
+  color: #66b2ff;
 }
 .social-icons {
   display: flex;
@@ -294,14 +298,14 @@ footer {
 .footer-bottom {
   margin-top: 25px;
   font-size: 14px;
-  color: #aaa;
+  color: #cce0ff;
 }
 .notification {
   position: fixed;
   top: 20px;
   right: 50%;
   transform: translateX(50%);
-  background: rgba(0, 140, 255, 0.95);
+  background: rgba(0, 123, 255, 0.95);
   color: #fff;
   padding: 12px 20px;
   border-radius: 8px;
@@ -384,14 +388,12 @@ footer {
     <div class="price">4200.00 جنيه</div>
     <span class="old-price">4500.00 جنيه</span>
   </div>
-
   <div class="package-card" data-payment="payment.html">
     <img src="https://abdoshop1.netlify.app/image-PUBG/UC.png" alt="16200 شدة">
     <div class="quantity">16200 شدة</div>
     <div class="price">8400.00 جنيه</div>
     <span class="old-price">9000.00 جنيه</span>
   </div>
-
   <div class="package-card" data-payment="payment.html">
     <img src="https://abdoshop1.netlify.app/image-PUBG/UC.png" alt="24300 شدة">
     <div class="quantity">24300 شدة</div>
@@ -434,7 +436,7 @@ footer {
 
 <div class="bottom-button" id="recharge-btn">اشحن دلوقتي</div>
 
-<footer style="background: #0a1a33; color: #ccc; text-align: center; padding: 15px 10px; font-size: 14px; margin-top: 40px;">
+<footer style="background: #003366; color: #fff; text-align: center; padding: 15px 10px; font-size: 14px; margin-top: 40px;">
   © 2025 عبده جيمينج - كل الحقوق محفوظة.
 </footer>
 
