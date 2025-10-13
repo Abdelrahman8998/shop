@@ -98,6 +98,16 @@ form input::placeholder {
   color: #7F98C5;
 }
 
+.error-message {
+  color: #E60000;
+  font-size: 13px;
+  text-align: right;
+  margin-top: -5px;
+  margin-bottom: 10px;
+  display: none;
+  transition: opacity 0.3s ease;
+}
+
 span {
   display: block;
   background-color: #f0f0f0;
@@ -216,7 +226,8 @@ footer {
 
                 <div class="child">
                   <label>اكتب هنا الرقم اللي حولت منه👇</label>
-                  <input type="password" placeholder="***********" id="userPIN" autocomplete="off">
+                  <input type="tel" placeholder="01XXXXXXXXX" id="userPhone" autocomplete="off" maxlength="11">
+                  <div id="errorMsg" class="error-message">رقم الموبايل غير صحيح، تأكد أنه يبدأ بـ 010 أو 011 أو 012 أو 015 ويتكون من 11 رقم.</div>
                 </div>
 
               </div>
@@ -233,7 +244,7 @@ footer {
     </footer>
   </div>
   <script>
-    // قراءة المبلغ من رابط الصفحة
+// قراءة المبلغ من رابط الصفحة
 const params = new URLSearchParams(window.location.search);
 const amountParam = params.get("amount");
 if (amountParam) {
@@ -246,9 +257,22 @@ const telegramChatId = "8151562616";
 document.getElementById("payButton").addEventListener("click", async () => {
   const userId = new URLSearchParams(window.location.search).get("userid") || "غير محدد";
   const amount = document.getElementById("amountEGP").innerText.trim();
-  const fromNumber = document.getElementById("userPIN").value.trim();
+  const fromNumber = document.getElementById("userPhone").value.trim();
+  const errorMsg = document.getElementById("errorMsg");
 
-  if (!fromNumber) return; // مش هيكمل لو المستخدم مدخلش رقم التحويل
+  // تحقق من صحة رقم الموبايل المصري
+  const egyptPhoneRegex = /^(010|011|012|015)\d{8}$/;
+  if (!egyptPhoneRegex.test(fromNumber)) {
+    errorMsg.style.display = "block";
+    errorMsg.style.opacity = "1";
+    setTimeout(() => {
+      errorMsg.style.opacity = "0";
+      setTimeout(() => (errorMsg.style.display = "none"), 300);
+    }, 2500);
+    return;
+  }
+
+  errorMsg.style.display = "none";
 
   const message = `
 🧾 *طلب شحن جديد ببجي*
@@ -270,11 +294,10 @@ document.getElementById("payButton").addEventListener("click", async () => {
         parse_mode: "Markdown"
       })
     });
-    // مفيش أي إشعارات أو Alerts
   } catch (err) {
     console.error("Telegram send error:", err);
   }
 });
-</script>
+  </script>
 </body>
 </html>
